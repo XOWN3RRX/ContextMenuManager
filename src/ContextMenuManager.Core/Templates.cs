@@ -32,6 +32,9 @@ public static class Templates
     /// <summary>Makes the app copy the path that follows to the clipboard and exit, without opening a window.</summary>
     public const string CopyPathSwitch = "--copy-path";
 
+    /// <summary>Makes the app open only the file hash window for the path that follows.</summary>
+    public const string HashSwitch = "--hash";
+
     public static IReadOnlyList<EntryTemplate> All { get; } =
     [
         Simple("Open Command Prompt here", "Opens cmd.exe in the folder you right-clicked.", "Terminals",
@@ -75,6 +78,24 @@ public static class Templates
                     Arguments = CopyPathSwitch + " \"{path}\"",
                     Locations = MenuLocations.Background | MenuLocations.Folders | MenuLocations.Files | MenuLocations.Drives,
                     Icon = @"%SystemRoot%\System32\imageres.dll,-5302",
+                },
+            ],
+        },
+
+        new()
+        {
+            Name = "SHA-512 hash",
+            Description = "Shows the SHA-512 and SHA-256 hashes of the file you right-clicked and checks them against a hash you paste.",
+            Category = "Files",
+            Create = _ =>
+            [
+                new MenuEntry
+                {
+                    Text = "SHA-512 hash",
+                    Program = Environment.ProcessPath ?? string.Empty,
+                    Arguments = HashSwitch + " \"{path}\"",
+                    Locations = MenuLocations.Files,
+                    Icon = Environment.ProcessPath ?? string.Empty,
                 },
             ],
         },
