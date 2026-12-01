@@ -24,6 +24,20 @@ internal static class Program
             return;
         }
 
+        // "SHA-512 hash" menu entry: just the hash window. It skips the single-instance check, so it
+        // also works while the main window is open, and one window opens per selected file.
+        if (args.Length > 0 && string.Equals(args[0], Templates.HashSwitch, StringComparison.OrdinalIgnoreCase))
+        {
+            string path = PathAfterSwitch(Templates.HashSwitch);
+            if (path.Length > 0)
+            {
+                InitializeUi();
+                Application.Run(new HashForm(path));
+            }
+
+            return;
+        }
+
         // --sandbox: try everything without touching the real context menu (see CONTRIBUTING.md).
         bool sandbox = args.Any(a => string.Equals(a, "--sandbox", StringComparison.OrdinalIgnoreCase));
         string suffix = sandbox ? ".Sandbox" : string.Empty;
@@ -39,12 +53,7 @@ internal static class Program
             return;
         }
 
-        ApplicationConfiguration.Initialize();
-        Theme.Initialize();
-
-#pragma warning disable WFO5001 // Dark mode for common controls (scroll bars, text boxes, dialogs).
-        Application.SetColorMode(Theme.IsDark ? SystemColorMode.Dark : SystemColorMode.Classic);
-#pragma warning restore WFO5001
+        InitializeUi();
 
         string dataDirectory = sandbox
             ? Path.Combine(Path.GetTempPath(), "ContextMenuManager.Sandbox")
@@ -71,13 +80,29 @@ internal static class Program
         Application.Run(mainForm);
     }
 
+    private static void InitializeUi()
+    {
+        ApplicationConfiguration.Initialize();
+        Theme.Initialize();
+
+#pragma warning disable WFO5001 // Dark mode for common controls (scroll bars, text boxes, dialogs).
+        Application.SetColorMode(Theme.IsDark ? SystemColorMode.Dark : SystemColorMode.Classic);
+#pragma warning restore WFO5001
+    }
+
+    /// <summary>The path that follows a menu-entry switch such as --copy-path, read from the raw command line.</summary>
+    private static string PathAfterSwitch(string commandSwitch)
+    {
+        // In args, a quoted drive root ("C:\") comes out as C:" because a backslash before a quote
+        // escapes it. Paths can't contain quotes, so trimming them is safe.
+        string commandLine = Environment.CommandLine;
+        int start = commandLine.IndexOf(commandSwitch, StringComparison.OrdinalIgnoreCase);
+        return commandLine[(start + commandSwitch.Length)..].Trim().Trim('"');
+    }
+
     private static void CopyPathToClipboard()
     {
-        // Read the raw command line: in args, a quoted drive root ("C:\") comes out as C:" because
-        // a backslash before a quote escapes it. Paths can't contain quotes, so trimming them is safe.
-        string commandLine = Environment.CommandLine;
-        int start = commandLine.IndexOf(Templates.CopyPathSwitch, StringComparison.OrdinalIgnoreCase);
-        string path = commandLine[(start + Templates.CopyPathSwitch.Length)..].Trim().Trim('"');
+        string path = PathAfterSwitch(Templates.CopyPathSwitch);
         if (path.Length == 0)
         {
             return;

@@ -10,7 +10,7 @@ Free, open source and private: no ads, no tracking, no internet access, and no a
 
 - **Live preview with a demo desktop.** Right-click the pretend desktop, a folder, a file or a drive and see the menu as it will look, including the items other programs already added. Click your entry to see exactly what Windows would run, and run it for a test if you like.
 - **Windows 11 and Windows 10 menus.** The preview shows the Windows 11 compact menu, then the full menu behind **Show more options**, or the Windows 10 menu.
-- **Templates.** Add common entries in one click: Command Prompt, PowerShell, Windows Terminal, Git Bash, VS Code, Notepad, Copy path, Task Manager, Restart Explorer and a Power submenu. Templates for programs you don't have are greyed out.
+- **Templates.** Add common entries in one click: Command Prompt, PowerShell, Windows Terminal, Git Bash, VS Code, Notepad, Copy path, SHA-512 hash, Task Manager, Restart Explorer and a Power submenu. Templates for programs you don't have are greyed out.
 - **Your own entries.** Pick a program, its arguments (`{path}` is the item you clicked), an icon, and where the entry shows up: desktop and folder background, folders, files (all or only some file types) or drives.
 - **Submenus**, separator lines, top or bottom position, and "only when Shift is held".
 - **See what other programs added.** The list also shows, read only, the menu items other programs put there (for example Git, VS Code, VLC, 7-Zip or Microsoft Defender), with the program they come from. Select one to see where it is in the menu, or make an editable copy of it.

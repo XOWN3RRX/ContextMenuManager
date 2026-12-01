@@ -4,6 +4,10 @@ All notable changes are listed here. The format is based on [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- *SHA-512 hash* template: right-click a file to see its SHA-512 and SHA-256 hashes in a small window, copy them, and check them against a hash you paste. A hash already on the clipboard is filled in for you. Large files show progress and can be cancelled by closing the window.
+
 ## [1.1.1] - 2026-11-24
 
 ### Fixed

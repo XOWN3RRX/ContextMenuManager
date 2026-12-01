@@ -26,6 +26,16 @@ The app never changes or removes these items. To change one, use the program tha
 2. Click **Add** next to the template you want. It goes into your menu right away.
 3. Templates whose program isn't installed show **Not installed**.
 
+### SHA-512 hash
+
+Right-click a file and choose **SHA-512 hash** to open a small window with the file's SHA-512 and SHA-256 hashes. Use it to check that a download is complete and unchanged:
+
+1. Copy the hash from the download page.
+2. Right-click the downloaded file and choose **SHA-512 hash**. The copied hash is already in **Compare with** (or paste it there).
+3. The window says whether it matches the SHA-512 or SHA-256 hash, or doesn't match at all.
+
+Large files take a few seconds. Closing the window stops the calculation.
+
 ## Creating your own entry
 
 Click **New entry** (or press **Ctrl+N**). The editor shows, below the fields, the exact command Windows will run, and points out problems as you type.
